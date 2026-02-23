@@ -9,7 +9,7 @@ Script Purpose:
 ===============================================================================
 */
 
-if object_id('silver.crm_cust_info', 'u') is not null
+if object_id('silver.crm_cust_info', 'U') is not null
     drop table silver.crm_cust_info;
 go
 
@@ -33,6 +33,7 @@ go
 create table silver.crm_prd_info
 (
     prd_id          int,
+    cat_id          nvarchar(50),
     prd_key         nvarchar(50),
     prd_nm          nvarchar(50),
     prd_cost        int,

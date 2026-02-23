@@ -65,6 +65,17 @@ select prd_id,
        prd_nm,
        prd_start_dt,
        prd_end_dt,
-       lead(prd_start_dt) over (partition by prd_key order by prd_start_dt)-1 as prd_end_dt_test
+       lead(prd_start_dt) over (partition by prd_key order by prd_start_dt) - 1 as prd_end_dt_test
 from bronze.crm_prd_info
 where prd_key in ('AC-HE-HL-U509-R', 'AC-HE-HL-U509')
+
+/*
+ SALES TABLE
+ */
+-- check for invalid dates
+select nullif(sls_order_dt, 0) sls_order_dt
+from bronze.crm_sales_details;
+
+select sls_order_dt
+from bronze.crm_sales_details
+where sls_order_dt is null;
